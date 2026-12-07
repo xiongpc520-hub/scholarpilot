@@ -1,0 +1,122 @@
+{
+  "timezone": "MYT",
+  "slot_minutes": 30,
+  "cases": [
+    {
+      "case_id": "C1_reschedule",
+      "expected_status": "verified",
+      "notification_text": "CS2043 announcement: The Lab Report submission deadline has been brought forward to 10 December 2026, 23:59 MYT. Submissions close on Moodle at that time.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2026-12-12T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2026-12-10T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Lab Report submission deadline",
+          "new_deadline": "brought forward to 10 December 2026, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2026-12-08T09:00",
+        "free_windows": [
+          {"start": "2026-12-08T09:00", "end": "2026-12-08T11:00"},
+          {"start": "2026-12-09T09:00", "end": "2026-12-09T10:00"},
+          {"start": "2026-12-10T09:00", "end": "2026-12-10T10:00"},
+          {"start": "2026-12-11T09:00", "end": "2026-12-11T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2043 Lab Report", "deadline": "2026-12-12T23:59", "required_minutes": 120},
+          {"task_id": "T2", "title": "CS2043 Quiz Prep", "deadline": "2026-12-12T23:59", "required_minutes": 60},
+          {"task_id": "T3", "title": "DS2013 Problem Set 4", "deadline": "2026-12-11T23:59", "required_minutes": 60},
+          {"task_id": "T4", "title": "MA2001 Tutorial Exercise", "deadline": "2026-12-12T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T3", "start": "2026-12-08T09:00", "end": "2026-12-08T10:00", "completed": true},
+          {"task_id": "T4", "start": "2026-12-08T10:00", "end": "2026-12-08T11:00", "locked": true},
+          {"task_id": "T2", "start": "2026-12-09T09:00", "end": "2026-12-09T10:00"},
+          {"task_id": "T1", "start": "2026-12-11T09:00", "end": "2026-12-11T10:00"},
+          {"task_id": "T1", "start": "2026-12-11T10:00", "end": "2026-12-11T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C2_ambiguous",
+      "expected_status": "clarify",
+      "notification_text": "Reminder: the lab report is now due 10 December 2026, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": null,
+        "candidate_task_ids": ["T1", "T5"],
+        "old_deadline": null,
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2026-12-10T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "the lab report is now due",
+          "new_deadline": "now due 10 December 2026, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2026-12-08T09:00",
+        "free_windows": [
+          {"start": "2026-12-08T09:00", "end": "2026-12-08T10:00"},
+          {"start": "2026-12-09T09:00", "end": "2026-12-09T10:00"},
+          {"start": "2026-12-10T09:00", "end": "2026-12-10T10:00"},
+          {"start": "2026-12-11T09:00", "end": "2026-12-11T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2043 Lab Report", "deadline": "2026-12-12T23:59", "required_minutes": 60},
+          {"task_id": "T5", "title": "CS2107 Lab Report", "deadline": "2026-12-13T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2026-12-11T09:00", "end": "2026-12-11T10:00"},
+          {"task_id": "T5", "start": "2026-12-11T10:00", "end": "2026-12-11T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C3_capacity_gap",
+      "expected_status": "gap",
+      "notification_text": "CS2043 announcement: The Lab Report submission deadline is now 9 December 2026, 23:59 MYT. No extensions will be granted.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2026-12-12T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2026-12-09T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Lab Report submission deadline",
+          "new_deadline": "now 9 December 2026, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2026-12-08T09:00",
+        "free_windows": [
+          {"start": "2026-12-08T09:00", "end": "2026-12-08T10:00"},
+          {"start": "2026-12-09T09:00", "end": "2026-12-09T10:00"},
+          {"start": "2026-12-10T09:00", "end": "2026-12-10T10:00"},
+          {"start": "2026-12-11T09:00", "end": "2026-12-11T10:30"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2043 Lab Report", "deadline": "2026-12-12T23:59", "required_minutes": 90},
+          {"task_id": "T2", "title": "CS2043 Quiz Prep", "deadline": "2026-12-12T23:59", "required_minutes": 60},
+          {"task_id": "T3", "title": "DS2013 Problem Set 4", "deadline": "2026-12-11T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T3", "start": "2026-12-08T09:00", "end": "2026-12-08T10:00", "completed": true},
+          {"task_id": "T2", "start": "2026-12-09T09:00", "end": "2026-12-09T10:00"},
+          {"task_id": "T1", "start": "2026-12-11T09:00", "end": "2026-12-11T10:00"},
+          {"task_id": "T1", "start": "2026-12-11T10:00", "end": "2026-12-11T10:30"}
+        ]
+      }
+    }
+  ]
+}

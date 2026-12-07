@@ -1,0 +1,25 @@
+case_id,group,input_source,expected_status,engine_status,status_match,confirmable,expected_confirmable,confirmable_match,gap_minutes,expected_gap_minutes,hard_violations,remaining_nonzero,proposed_blocks,rule_baseline_status,rule_baseline_comparable,rule_baseline_match,deadline_only_hard_violations,deadline_only_after_deadline,model_status,note
+R1_local_repair,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,2,verified,True,True,2,T1|T1,not_run,Only the changed task moves; the other task keeps its block.
+R2_reschedule_swap,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,5,verified,True,True,2,T1|T1,not_run,"Local repair fails, one reschedule pass with frozen blocks kept."
+R3_locked_block_kept,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,2,verified,True,True,2,T1|T1,not_run,The changed task keeps its locked block and moves only the unlocked part.
+R4_completed_block_kept,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,3,verified,True,True,2,T1|T1,not_run,A completed block of another task stays where it is.
+R5_edf_reschedule,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,3,verified,True,True,3,T1|T1|T1,not_run,Another task holds the early window; the reschedule pass releases it and earliest-deadline-first gives the early slots to the changed task.
+R6_whitespace_quote,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,1,verified,True,True,1,T1,not_run,The quote differs from the notification only in whitespace.
+R7_frozen_neighbour,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,2,verified,True,True,2,T1|T1,not_run,The only early window next to the deadline is fully covered by a locked block of another task.
+R8_tight_fit,repairable,preset_extraction,verified,verified,True,True,True,True,0,0,0,0,1,verified,True,True,2,T1|T1,not_run,"Exactly enough capacity before the new deadline, no spare slot."
+G1_shortfall_30,gap,preset_extraction,gap,gap,True,False,False,True,30,30,0,1,2,gap,True,True,2,T1|T1,not_run,Thirty minutes short for the changed task.
+G2_shortfall_60,gap,preset_extraction,gap,gap,True,False,False,True,60,60,0,1,2,gap,True,True,2,T1|T1,not_run,Sixty minutes short for the changed task.
+G3_no_usable_window,gap,preset_extraction,gap,gap,True,False,False,True,60,60,0,1,1,gap,True,True,1,T1,not_run,Every window before the new deadline is covered by a locked block of another task.
+G4_gap_on_another_task,gap,preset_extraction,gap,gap,True,False,False,True,60,60,0,1,2,gap,True,True,1,T1,not_run,"The changed task fits, but the reschedule pass pushes another task past its own deadline."
+C1_ambiguous_two_candidates,clarify_or_reject,preset_extraction,clarify,clarify,True,False,False,True,0,0,0,0,0,no_extraction,False,,,,not_run,Two assignments match the wording and the extraction picks none.
+C2_relative_date,clarify_or_reject,preset_extraction,clarify,clarify,True,False,False,True,0,0,0,0,0,no_extraction,False,,0,,not_run,The notification states a relative date only.
+C3_no_timezone,clarify_or_reject,preset_extraction,clarify,clarify,True,False,False,True,0,0,0,0,0,clarify,True,True,2,T1|T1,not_run,The date fragment states no timezone.
+C4_two_tasks_named,clarify_or_reject,preset_extraction,clarify,clarify,True,False,False,True,0,0,0,0,0,no_extraction,False,,1,T1,not_run,The notification names two tasks of the snapshot.
+C5_moved_later,clarify_or_reject,preset_extraction,rejected,rejected,True,False,False,True,0,0,0,0,0,rejected,True,True,0,,not_run,A later deadline is out of scope for this version.
+C6_not_earlier_than_snapshot,clarify_or_reject,preset_extraction,rejected,rejected,True,False,False,True,0,0,0,0,0,rejected,True,True,0,,not_run,The stated date is later than the deadline already in the snapshot.
+C7_task_not_in_plan,clarify_or_reject,preset_extraction,rejected,rejected,True,False,False,True,0,0,0,0,0,verified,False,,,,not_run,The selected task is not in the snapshot.
+C8_selected_task_not_named,clarify_or_reject,preset_extraction,rejected,rejected,True,False,False,True,0,0,0,0,0,gap,False,,1,T2,not_run,The selected task is not the one the notification names.
+F1_fabricated_quote,fault,fault_simulation,rejected,rejected,True,False,False,True,0,0,0,0,0,verified,False,,2,T1|T1,not_run,The extraction quotes a date the notification never states.
+F2_empty_evidence,fault,fault_simulation,rejected,rejected,True,False,False,True,0,0,0,0,0,verified,False,,2,T1|T1,not_run,The extraction supplies no evidence at all.
+F3_selected_not_in_candidates,fault,fault_simulation,rejected,rejected,True,False,False,True,0,0,0,0,0,gap,False,,1,T1,not_run,The selected task is not among the candidates the extraction lists.
+F4_truncated_quote,fault,fault_simulation,rejected,rejected,True,False,False,True,0,0,0,0,0,verified,False,,2,T1|T1,not_run,The quote stops before the date it is supposed to support.

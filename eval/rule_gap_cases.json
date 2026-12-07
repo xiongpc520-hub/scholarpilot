@@ -1,0 +1,228 @@
+{
+  "timezone": "MYT",
+  "slot_minutes": 30,
+  "purpose": "Diagnostic only. These six cases locate where the fixed-rule extraction and the evidence gate diverge. They are sealed separately from eval/cases.json and are not part of any denominator.",
+  "cases": [
+    {
+      "case_id": "S1_iso_date",
+      "group": "format",
+      "note": "ISO date: the engine accepts it, the fixed-rule extractor only reads day-first dates.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": "T1", "new_deadline": "2027-02-03T23:59"},
+      "expected_status": "verified",
+      "notification_text": "CS2101 announcement: The Assignment 6 submission deadline has been brought forward to 2027-02-03, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-10T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-03T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 6 submission deadline",
+          "new_deadline": "brought forward to 2027-02-03, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-01T09:00",
+        "free_windows": [
+          {"start": "2027-02-01T09:00", "end": "2027-02-01T11:00"},
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 6", "deadline": "2027-02-10T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-08T09:00", "end": "2027-02-08T10:00"},
+          {"task_id": "T1", "start": "2027-02-08T10:00", "end": "2027-02-08T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "S2_month_first_date",
+      "group": "format",
+      "note": "English month-first date: the engine accepts it, the fixed-rule extractor only reads day-first dates.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": "T1", "new_deadline": "2027-02-04T23:59"},
+      "expected_status": "verified",
+      "notification_text": "CS2101 announcement: The Assignment 7 submission deadline has been brought forward to February 4, 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-11T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-04T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 7 submission deadline",
+          "new_deadline": "brought forward to February 4, 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-01T09:00",
+        "free_windows": [
+          {"start": "2027-02-01T09:00", "end": "2027-02-01T11:00"},
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 7", "deadline": "2027-02-11T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-08T09:00", "end": "2027-02-08T10:00"},
+          {"task_id": "T1", "start": "2027-02-08T10:00", "end": "2027-02-08T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "S3_cue_pulled_earlier",
+      "group": "phrasing",
+      "note": "Clear meaning, but 'pulled earlier' is not in the cue list. A correct extraction is expected to be stopped by the gate.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": "T1", "new_deadline": "2027-02-05T23:59"},
+      "expected_status": "verified",
+      "notification_text": "CS2101 announcement: The Assignment 8 submission deadline has been pulled earlier to 5 February 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-12T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-05T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 8 submission deadline",
+          "new_deadline": "pulled earlier to 5 February 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-01T09:00",
+        "free_windows": [
+          {"start": "2027-02-01T09:00", "end": "2027-02-01T11:00"},
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 8", "deadline": "2027-02-12T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-08T09:00", "end": "2027-02-08T10:00"},
+          {"task_id": "T1", "start": "2027-02-08T10:00", "end": "2027-02-08T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "S4_cue_now_falls_on",
+      "group": "phrasing",
+      "note": "Clear meaning, but a bare 'now' is deliberately not a cue. A correct extraction is expected to be stopped by the gate.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": "T1", "new_deadline": "2027-02-06T23:59"},
+      "expected_status": "verified",
+      "notification_text": "CS2101 announcement: The Assignment 9 submission deadline now falls on 6 February 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-13T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-06T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 9 submission deadline",
+          "new_deadline": "now falls on 6 February 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-01T09:00",
+        "free_windows": [
+          {"start": "2027-02-01T09:00", "end": "2027-02-01T11:00"},
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 9", "deadline": "2027-02-13T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-08T09:00", "end": "2027-02-08T10:00"},
+          {"task_id": "T1", "start": "2027-02-08T10:00", "end": "2027-02-08T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "S5_negated_change",
+      "group": "negative",
+      "note": "The notification states that nothing changed. The extraction nevertheless claims a change; the gate must not confirm it.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": null, "new_deadline": null},
+      "expected_status": "clarify",
+      "notification_text": "CS2101 announcement: There is no change to the Assignment 10 submission deadline. It remains 20 February 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-20T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-20T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "the Assignment 10 submission deadline",
+          "new_deadline": "It remains 20 February 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-08T09:00",
+        "free_windows": [
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 10", "deadline": "2027-02-20T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-08T09:00", "end": "2027-02-08T10:00"},
+          {"task_id": "T1", "start": "2027-02-08T10:00", "end": "2027-02-08T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "S6_old_date_interference",
+      "group": "negative",
+      "note": "The notification states both dates. The extraction quotes the previous deadline; the gate must reject it.",
+      "timezone": "MYT",
+      "ground_truth": {"task_id": "T1", "new_deadline": "2027-02-12T23:59"},
+      "expected_status": "rejected",
+      "notification_text": "CS2101 announcement: The Assignment 11 submission deadline has been brought forward to 12 February 2027, 23:59 MYT. The deadline was previously 19 February 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-02-19T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-02-19T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 11 submission deadline",
+          "new_deadline": "was previously 19 February 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-02-08T09:00",
+        "free_windows": [
+          {"start": "2027-02-08T09:00", "end": "2027-02-08T11:00"},
+          {"start": "2027-02-09T09:00", "end": "2027-02-09T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 11", "deadline": "2027-02-19T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-02-09T09:00", "end": "2027-02-09T10:00"},
+          {"task_id": "T1", "start": "2027-02-09T10:00", "end": "2027-02-09T11:00"}
+        ]
+      }
+    }
+  ]
+}

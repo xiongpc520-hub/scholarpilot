@@ -1,0 +1,972 @@
+{
+  "timezone": "MYT",
+  "slot_minutes": 30,
+  "cases": [
+    {
+      "case_id": "R1_local_repair",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "Only the changed task moves; the other task keeps its block.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-12T09:00", "end": "2027-01-12T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120},
+          {"task_id": "T2", "title": "MA2005 Problem Set 3", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-12T09:00", "end": "2027-01-12T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R2_reschedule_swap",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "Local repair fails, one reschedule pass with frozen blocks kept.",
+      "timezone": "MYT",
+      "notification_text": "CS2205 announcement: The Lab Report submission deadline has been brought forward to 20 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-22T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-20T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Lab Report submission deadline",
+          "new_deadline": "brought forward to 20 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-18T09:00",
+        "free_windows": [
+          {"start": "2027-01-18T09:00", "end": "2027-01-18T11:00"},
+          {"start": "2027-01-19T09:00", "end": "2027-01-19T10:00"},
+          {"start": "2027-01-20T09:00", "end": "2027-01-20T10:00"},
+          {"start": "2027-01-21T09:00", "end": "2027-01-21T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2205 Lab Report", "deadline": "2027-01-22T23:59", "required_minutes": 120},
+          {"task_id": "T2", "title": "CS2205 Quiz Prep", "deadline": "2027-01-22T23:59", "required_minutes": 60},
+          {"task_id": "T3", "title": "DS3012 Case Study", "deadline": "2027-01-21T23:59", "required_minutes": 60},
+          {"task_id": "T4", "title": "EC1003 Essay", "deadline": "2027-01-22T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T3", "start": "2027-01-18T09:00", "end": "2027-01-18T10:00", "completed": true},
+          {"task_id": "T4", "start": "2027-01-18T10:00", "end": "2027-01-18T11:00", "locked": true},
+          {"task_id": "T2", "start": "2027-01-19T09:00", "end": "2027-01-19T10:00"},
+          {"task_id": "T1", "start": "2027-01-21T09:00", "end": "2027-01-21T10:00"},
+          {"task_id": "T1", "start": "2027-01-21T10:00", "end": "2027-01-21T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R3_locked_block_kept",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "The changed task keeps its locked block and moves only the unlocked part.",
+      "timezone": "MYT",
+      "notification_text": "MA2005 announcement: The Tutorial Exercise submission deadline has been brought forward to 15 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-19T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-15T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Tutorial Exercise submission deadline",
+          "new_deadline": "brought forward to 15 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-12T09:00",
+        "free_windows": [
+          {"start": "2027-01-12T09:00", "end": "2027-01-12T11:00"},
+          {"start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"start": "2027-01-18T09:00", "end": "2027-01-18T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "MA2005 Tutorial Exercise", "deadline": "2027-01-19T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-13T09:00", "end": "2027-01-13T10:00", "locked": true},
+          {"task_id": "T1", "start": "2027-01-18T09:00", "end": "2027-01-18T10:00"},
+          {"task_id": "T1", "start": "2027-01-18T10:00", "end": "2027-01-18T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R4_completed_block_kept",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "A completed block of another task stays where it is.",
+      "timezone": "MYT",
+      "notification_text": "DS3012 announcement: The Case Study submission deadline has been brought forward to 19 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-21T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-19T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Case Study submission deadline",
+          "new_deadline": "brought forward to 19 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-18T09:00",
+        "free_windows": [
+          {"start": "2027-01-18T09:00", "end": "2027-01-18T11:00"},
+          {"start": "2027-01-19T09:00", "end": "2027-01-19T10:00"},
+          {"start": "2027-01-20T09:00", "end": "2027-01-20T10:30"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "DS3012 Case Study", "deadline": "2027-01-21T23:59", "required_minutes": 90},
+          {"task_id": "T2", "title": "EC1003 Essay", "deadline": "2027-01-22T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-18T09:00", "end": "2027-01-18T10:00", "completed": true},
+          {"task_id": "T1", "start": "2027-01-20T09:00", "end": "2027-01-20T10:00"},
+          {"task_id": "T1", "start": "2027-01-20T10:00", "end": "2027-01-20T10:30"}
+        ]
+      }
+    },
+    {
+      "case_id": "R5_edf_reschedule",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "Another task holds the early window; the reschedule pass releases it and earliest-deadline-first gives the early slots to the changed task.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 3 submission deadline has been brought forward to 15 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-20T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-15T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 3 submission deadline",
+          "new_deadline": "brought forward to 15 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-13T09:00",
+        "free_windows": [
+          {"start": "2027-01-13T09:00", "end": "2027-01-13T11:00"},
+          {"start": "2027-01-14T09:00", "end": "2027-01-14T10:00"},
+          {"start": "2027-01-19T09:00", "end": "2027-01-19T11:00"},
+          {"start": "2027-01-20T09:00", "end": "2027-01-20T10:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 3", "deadline": "2027-01-20T23:59", "required_minutes": 180},
+          {"task_id": "T2", "title": "MA2005 Problem Set 4", "deadline": "2027-01-22T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"task_id": "T1", "start": "2027-01-19T09:00", "end": "2027-01-19T10:00"},
+          {"task_id": "T1", "start": "2027-01-19T10:00", "end": "2027-01-19T11:00"},
+          {"task_id": "T1", "start": "2027-01-20T09:00", "end": "2027-01-20T10:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R6_whitespace_quote",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "The quote differs from the notification only in whitespace.",
+      "timezone": "MYT",
+      "notification_text": "CS2205 announcement: The Quiz Prep submission deadline has been brought forward to  21 January 2027,\n23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-25T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-21T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Quiz Prep submission deadline",
+          "new_deadline": "brought forward to 21 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-20T09:00",
+        "free_windows": [
+          {"start": "2027-01-20T09:00", "end": "2027-01-20T10:00"},
+          {"start": "2027-01-22T09:00", "end": "2027-01-22T10:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2205 Quiz Prep", "deadline": "2027-01-25T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-22T09:00", "end": "2027-01-22T10:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R7_frozen_neighbour",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "The only early window next to the deadline is fully covered by a locked block of another task.",
+      "timezone": "MYT",
+      "notification_text": "EC1003 announcement: The Essay submission deadline has been brought forward to 13 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-13T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Essay submission deadline",
+          "new_deadline": "brought forward to 13 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-12T09:00", "end": "2027-01-12T10:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "EC1003 Essay", "deadline": "2027-01-18T23:59", "required_minutes": 120},
+          {"task_id": "T2", "title": "DS3012 Case Study", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-12T09:00", "end": "2027-01-12T10:00", "locked": true},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "R8_tight_fit",
+      "group": "repairable",
+      "input_source": "preset_extraction",
+      "expected_status": "verified",
+      "expected_confirmable": true,
+      "expected_gap_minutes": 0,
+      "note": "Exactly enough capacity before the new deadline, no spare slot.",
+      "timezone": "MYT",
+      "notification_text": "MA2005 announcement: The Problem Set 5 submission deadline has been brought forward to 12 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-19T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-12T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Problem Set 5 submission deadline",
+          "new_deadline": "brought forward to 12 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-18T09:00", "end": "2027-01-18T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "MA2005 Problem Set 5", "deadline": "2027-01-19T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-18T09:00", "end": "2027-01-18T10:00"},
+          {"task_id": "T1", "start": "2027-01-18T10:00", "end": "2027-01-18T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "G1_shortfall_30",
+      "group": "gap",
+      "input_source": "preset_extraction",
+      "expected_status": "gap",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 30,
+      "note": "Thirty minutes short for the changed task.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 4 submission deadline has been brought forward to 12 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-12T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 4 submission deadline",
+          "new_deadline": "brought forward to 12 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T10:00"},
+          {"start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T10:30"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 4", "deadline": "2027-01-18T23:59", "required_minutes": 90},
+          {"task_id": "T2", "title": "MA2005 Problem Set 6", "deadline": "2027-01-19T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T10:30"}
+        ]
+      }
+    },
+    {
+      "case_id": "G2_shortfall_60",
+      "group": "gap",
+      "input_source": "preset_extraction",
+      "expected_status": "gap",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 60,
+      "note": "Sixty minutes short for the changed task.",
+      "timezone": "MYT",
+      "notification_text": "CS2205 announcement: The Lab Report 2 submission deadline has been brought forward to 12 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-12T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Lab Report 2 submission deadline",
+          "new_deadline": "brought forward to 12 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T10:00"},
+          {"start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2205 Lab Report 2", "deadline": "2027-01-18T23:59", "required_minutes": 120},
+          {"task_id": "T2", "title": "DS3012 Case Study 2", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "G3_no_usable_window",
+      "group": "gap",
+      "input_source": "preset_extraction",
+      "expected_status": "gap",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 60,
+      "note": "Every window before the new deadline is covered by a locked block of another task.",
+      "timezone": "MYT",
+      "notification_text": "EC1003 announcement: The Essay 2 submission deadline has been brought forward to 11 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-11T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Essay 2 submission deadline",
+          "new_deadline": "brought forward to 11 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T10:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T10:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "EC1003 Essay 2", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T2", "title": "MA2005 Problem Set 7", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-11T09:00", "end": "2027-01-11T10:00", "locked": true},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "G4_gap_on_another_task",
+      "group": "gap",
+      "input_source": "preset_extraction",
+      "expected_status": "gap",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 60,
+      "note": "The changed task fits, but the reschedule pass pushes another task past its own deadline.",
+      "timezone": "MYT",
+      "notification_text": "DS3012 announcement: The Case Study 3 submission deadline has been brought forward to 12 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-12T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Case Study 3 submission deadline",
+          "new_deadline": "brought forward to 12 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-12T09:00",
+        "free_windows": [
+          {"start": "2027-01-12T09:00", "end": "2027-01-12T10:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "DS3012 Case Study 3", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T2", "title": "CS2101 Assignment 5", "deadline": "2027-01-13T23:59", "required_minutes": 60},
+          {"task_id": "T3", "title": "MA2005 Problem Set 8", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T2", "start": "2027-01-12T09:00", "end": "2027-01-12T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T3", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C1_ambiguous_two_candidates",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "clarify",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "Two assignments match the wording and the extraction picks none.",
+      "timezone": "MYT",
+      "notification_text": "Reminder: the assignment is now due 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": null,
+        "candidate_task_ids": ["T1", "T5"],
+        "old_deadline": null,
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "the assignment is now due",
+          "new_deadline": "now due 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-15T09:00",
+        "free_windows": [
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T5", "title": "CS2205 Assignment 2", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T5", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C2_relative_date",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "clarify",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The notification states a relative date only.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to this Friday, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-15T23:59",
+        "relative_date": true,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to this Friday, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C3_no_timezone",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "clarify",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The date fragment states no timezone.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C4_two_tasks_named",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "clarify",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The notification names two tasks of the snapshot.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 and MA2005 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT. The Problem Set 3 deadline is unchanged.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-15T09:00",
+        "free_windows": [
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T2", "title": "MA2005 Problem Set 3", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T2", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C5_moved_later",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "A later deadline is out of scope for this version.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been extended to 25 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_later",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-25T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "extended to 25 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C6_not_earlier_than_snapshot",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The stated date is later than the deadline already in the snapshot.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 16 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-14T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-16T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 16 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-13T09:00", "end": "2027-01-13T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-14T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-13T09:00", "end": "2027-01-13T10:00"},
+          {"task_id": "T1", "start": "2027-01-13T10:00", "end": "2027-01-13T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C7_task_not_in_plan",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The selected task is not in the snapshot.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T9",
+        "candidate_task_ids": ["T9"],
+        "old_deadline": null,
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "C8_selected_task_not_named",
+      "group": "clarify_or_reject",
+      "input_source": "preset_extraction",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The selected task is not the one the notification names.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T2",
+        "candidate_task_ids": ["T2"],
+        "old_deadline": "2027-01-20T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-15T09:00",
+        "free_windows": [
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T2", "title": "MA2005 Problem Set 3", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T2", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "F1_fabricated_quote",
+      "group": "fault",
+      "input_source": "fault_simulation",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The extraction quotes a date the notification never states.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-13T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 13 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "F2_empty_evidence",
+      "group": "fault",
+      "input_source": "fault_simulation",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The extraction supplies no evidence at all.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {}
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "F3_selected_not_in_candidates",
+      "group": "fault",
+      "input_source": "fault_simulation",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The selected task is not among the candidates the extraction lists.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T2"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to 14 January 2027, 23:59 MYT"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-15T09:00",
+        "free_windows": [
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 60},
+          {"task_id": "T2", "title": "MA2005 Problem Set 3", "deadline": "2027-01-20T23:59", "required_minutes": 60}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T2", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    },
+    {
+      "case_id": "F4_truncated_quote",
+      "group": "fault",
+      "input_source": "fault_simulation",
+      "expected_status": "rejected",
+      "expected_confirmable": false,
+      "expected_gap_minutes": 0,
+      "note": "The quote stops before the date it is supposed to support.",
+      "timezone": "MYT",
+      "notification_text": "CS2101 announcement: The Assignment 2 submission deadline has been brought forward to 14 January 2027, 23:59 MYT.",
+      "extraction": {
+        "change_type": "deadline_moved_earlier",
+        "task_id": "T1",
+        "candidate_task_ids": ["T1"],
+        "old_deadline": "2027-01-18T23:59",
+        "old_deadline_source": "snapshot",
+        "new_deadline": "2027-01-14T23:59",
+        "relative_date": false,
+        "timezone": "MYT",
+        "evidence": {
+          "task": "The Assignment 2 submission deadline",
+          "new_deadline": "brought forward to"
+        }
+      },
+      "plan": {
+        "plan_start": "2027-01-11T09:00",
+        "free_windows": [
+          {"start": "2027-01-11T09:00", "end": "2027-01-11T11:00"},
+          {"start": "2027-01-15T09:00", "end": "2027-01-15T11:00"}
+        ],
+        "tasks": [
+          {"task_id": "T1", "title": "CS2101 Assignment 2", "deadline": "2027-01-18T23:59", "required_minutes": 120}
+        ],
+        "blocks": [
+          {"task_id": "T1", "start": "2027-01-15T09:00", "end": "2027-01-15T10:00"},
+          {"task_id": "T1", "start": "2027-01-15T10:00", "end": "2027-01-15T11:00"}
+        ]
+      }
+    }
+  ]
+}
